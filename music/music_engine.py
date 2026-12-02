@@ -41,7 +41,7 @@ def sample_map(inst):
     return out
 
 
-@lru_cache(512)
+@lru_cache(200)
 def load(path):
     x, sr = sf.read(path, dtype="float32", always_2d=True)
     if x.shape[1] == 1:
@@ -52,7 +52,7 @@ def load(path):
     return x[max(0, start - 200):]
 
 
-@lru_cache(2048)
+@lru_cache(300)
 def pitched(inst, midi, loud):
     smap = sample_map(inst)
     root = min(smap, key=lambda k: abs(k - midi))
@@ -121,6 +121,25 @@ class Score:
     def chord(self, inst, names, start, dur, **kw):
         for i, nm in enumerate(names):
             self.note(inst, nm, start, dur, pan=(i / max(1, len(names) - 1) - 0.5) * 0.6, **kw)
+
+    def mix(self, seconds, reverb=4.0, wet=0.48, warmth=3600):
+        """Like render() but returns the un-normalized stereo mix (with tail) so sections of a
+        long piece can be summed at one shared level. IR is energy-normalized."""
+        y = self.buf[: int(seconds * SR)]
+        if warmth:
+            y = sosfilt(butter(1, warmth / (SR / 2), output="sos"), y, axis=0).astype(np.float32)
+            bite = sosfilt(butter(2, [2000 / (SR / 2), 5000 / (SR / 2)], btype="band", output="sos"), y, axis=0)
+            y = (y - 0.35 * bite).astype(np.float32)
+        rng = np.random.default_rng(1)
+        t = np.arange(int(reverb * SR)) / SR
+        ir = rng.standard_normal((len(t), 2)).astype(np.float32) * np.exp(-t / (reverb / 6.9))[:, None]
+        ir = sosfilt(butter(2, 3500 / (SR / 2), output="sos"), ir, axis=0)
+        ir[: int(0.03 * SR)] = 0
+        ir /= np.sqrt((ir ** 2).sum(0, keepdims=True))
+        out = np.empty_like(y)
+        for c in range(2):
+            out[:, c] = y[:, c] * (1 - wet) + fftconvolve(y[:, c], ir[:, c])[: len(y)].astype(np.float32) * wet * 1.6
+        return out
 
     def render(self, path, seconds, reverb=3.2, wet=0.35, warmth=3800):
         """Mix to file. `warmth` = low-pass corner in Hz: lower = softer, more distant, less edge."""

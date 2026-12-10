@@ -1,0 +1,12 @@
+{
+ "chronicle": "The Journeyman",
+ "chapters": {
+  "ch1": {"title": "The Journeyman, Chapter I: Leaving", "youtube_id": "2y2HvYyNuds", "published": "2026-12-02", "status": "live"},
+  "ch2": {"title": "The Journeyman, Chapter II: Sanctuary in the Dark", "status": "not started"},
+  "ch3": {"title": "The Journeyman, Chapter III: The Harbor of Strangers", "status": "not started"},
+  "nocturne": {"title": "The Journeyman: The Complete Chronicle (Nocturne)", "status": "not started"}
+ },
+ "poetry_voice_test": {"running_since": "2026-12-10", "decide_after": "2027-01-10"},
+ "imagineart_credit_cost_per_image": 25,
+ "notes": []
+}

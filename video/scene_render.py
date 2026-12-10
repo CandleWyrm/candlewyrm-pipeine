@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H, FPS, LOOP = 1920, 1080, 24, 60
 N = FPS * LOOP
 FONT = "/home/claude/fonts/Cinzel-500.ttf"
-ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "1600k", "-bufsize", "3200k",
+ENC = ["-c:v", "libx264", "-preset", "medium", "-b:v", "700k", "-maxrate", "800k", "-bufsize", "1600k",  # hour = ~375 MB with 128k audio (chat delivery cap is 400 MB)
        "-pix_fmt", "yuv420p", "-g", "240", "-r", str(FPS), "-an"]
 TAU = 2 * math.pi
 

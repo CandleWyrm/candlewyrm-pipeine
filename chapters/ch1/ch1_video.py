@@ -99,6 +99,6 @@ if __name__ == "__main__":
             for name, _ in plan():
                 fh.write(f"file '{SEG}/{name}.mp4'\n")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{SEG}/list.txt",
-                        "-i", f"{D}/ch1_score.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                        "-i", f"{D}/ch1_score.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
                         "-shortest", "-movflags", "+faststart", f"{D}/Candlewyrm_Ch1_The_Leaving.mp4"], check=True)
         print("assembled")

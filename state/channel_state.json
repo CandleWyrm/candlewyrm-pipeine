@@ -1,12 +1,67 @@
 {
  "chronicle": "The Journeyman",
  "chapters": {
-  "ch1": {"title": "The Journeyman, Chapter I: Leaving", "youtube_id": "2y2HvYyNuds", "published": "2026-12-02", "status": "live"},
-  "ch2": {"title": "The Journeyman, Chapter II: Sanctuary in the Dark", "status": "not started"},
-  "ch3": {"title": "The Journeyman, Chapter III: The Harbor of Strangers", "status": "not started"},
-  "nocturne": {"title": "The Journeyman: The Complete Chronicle (Nocturne)", "status": "not started"}
+  "ch1": {
+   "title": "The Journeyman, Chapter I: Leaving",
+   "youtube_id": "2y2HvYyNuds",
+   "published": "2026-12-02",
+   "status": "live"
+  },
+  "ch2": {
+   "title": "The Journeyman, Chapter II: Sanctuary in the Dark",
+   "status": "painting",
+   "beats_total": 6,
+   "beats_done": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "beats_todo": [
+    5,
+    6
+   ],
+   "paintings": {
+    "beat1": {
+     "file": "assets/ch2/beat1.jpg",
+     "beat": "Milky Way over a still black sea, boat a speck of lantern light",
+     "imagine_id": "2f8357a1-25a6-4fe0-8de4-98ccfac98954"
+    },
+    "beat2": {
+     "file": "assets/ch2/beat2.jpg",
+     "beat": "Cabin: candle, open journal, the ring",
+     "imagine_id": "44d1b115-4a6c-4f38-b648-b93473f46346"
+    },
+    "beat3": {
+     "file": "assets/ch2/beat3.jpg",
+     "beat": "Grey fog bank at dawn, boat drifting in",
+     "imagine_id": "0fe6c4e4-c26f-4b05-b157-61eccd094008"
+    },
+    "beat4": {
+     "file": "assets/ch2/beat4.jpg",
+     "beat": "Moonlit night, whale passing beneath the boat",
+     "imagine_id": "1e9d1500-dcc0-4899-ace6-0f80d54a1fcc"
+    }
+   }
+  },
+  "ch3": {
+   "title": "The Journeyman, Chapter III: The Harbor of Strangers",
+   "status": "not started"
+  },
+  "nocturne": {
+   "title": "The Journeyman: The Complete Chronicle (Nocturne)",
+   "status": "not started"
+  }
  },
- "poetry_voice_test": {"running_since": "2026-12-10", "decide_after": "2027-01-10"},
+ "poetry_voice_test": {
+  "running_since": "2026-12-10",
+  "decide_after": "2027-01-10"
+ },
  "imagineart_credit_cost_per_image": 25,
- "notes": []
+ "notes": [
+  {
+   "date": "2026-12-14",
+   "note": "Ch2 paintings part 1: beats 1-4 painted (100/100 credits used). Beat 1 had a fake painter's signature bottom-right; removed locally by inpainting. Beat 4 shows the whale surfacing in full (eye visible) rather than a shadow beneath; usable, but redo it tomorrow if credits remain after beats 5-6 (50 spare). Beat 2: ring lies on the table beside leather cords rather than threaded on one; journal has illegible scribble only."
+  }
+ ]
 }

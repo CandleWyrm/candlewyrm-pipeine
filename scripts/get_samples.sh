@@ -7,5 +7,6 @@ cd "$DEST"
 git sparse-checkout init --no-cone
 git sparse-checkout set "/Strings/Cello Section/susvib/" "/Strings/Viola Section/susvib/" "/Strings/Violin Section/susVib/" \
   "/Strings/Solo Contrabass/SusNV/" "/Brass/F Horn/sus/" "/Strings/Violin Section/Trem/" "/Strings/Cello Section/trem/" \
-  "/Strings/Harp/" "/Percussion/BDrumNewhit_*"
+  "/Strings/Harp/" "/Percussion/BDrumNewhit_*" \
+  "/Keys/Upright Piano/*_dyn2_rr1_*"
 git checkout -q HEAD

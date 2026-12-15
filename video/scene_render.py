@@ -56,7 +56,7 @@ def rain_texture(seed, count, length, bright, width, blur, slant=0.18):
 
 class Scene:
     def __init__(self, path, crop=None, grade=(1, 1, 1), bright=1.0, drift=(28, 14), rain=0, mist=0.0,
-                 lights=(), beam=None, flashes=(), distant=None, shimmer=None, rain_mask=None):
+                 lights=(), beam=None, flashes=(), distant=None, shimmer=None, rain_mask=None, twinkle=None):
         img = Image.open(path).convert("RGB")
         if crop:
             w0, h0 = img.size
@@ -80,6 +80,21 @@ class Scene:
             self.mist_tex = np.tile(n, (1, 2))
             yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
             self.mist_band = np.clip((yy - 0.45) / 0.35, 0, 1) ** 1.5
+        # twinkle = (x0, y0, x1, y1, strength, blur px): small bright details in that region of the
+        # painting (stars, glowing water) brighten and dim in six independent groups.
+        self.twinkle = twinkle
+        if twinkle:
+            bh, bw = self.base.shape[:2]
+            self.tw_box = [int(v) for v in (twinkle[0] * bw, twinkle[1] * bh, twinkle[2] * bw, twinkle[3] * bh)]
+            x0, y0, x1, y1 = self.tw_box
+            lum = self.base[y0:y1, x0:x1].max(2)
+            det = np.clip((lum - cv2.GaussianBlur(lum, (0, 0), twinkle[5]) - 18) / 60, 0, 1)
+            det = cv2.GaussianBlur(det, (0, 0), 1.5)
+            edge = np.clip(np.minimum(np.arange(y1 - y0), np.arange(y1 - y0)[::-1]) / 40, 0, 1)[:, None]
+            ph = tex_noise(y1 - y0, x1 - x0, 36, 21, 1)
+            ph = np.argsort(np.argsort(ph[::8, ::8].ravel())).reshape(ph[::8, ::8].shape) / ph[::8, ::8].size
+            ph = cv2.resize(ph.astype(np.float32), (x1 - x0, y1 - y0)) * 6
+            self.tw_maps = [(det * edge * np.clip(1 - np.abs(ph - g - 0.5), 0, 1) * twinkle[4]).astype(np.float32) for g in range(6)]
         self.lights = []
         for (fx, fy, r, col, amp, fseed) in lights:  # (x, y, radius px, rgb, flicker amount, seed)
             k = int(r * 3)
@@ -101,7 +116,13 @@ class Scene:
         ox = (self.base.shape[1] - W) / 2 + self.drift[0] * per(t, 1)
         oy = (self.base.shape[0] - H) / 2 + self.drift[1] * per(t, 1, 1.3)
         M = np.float32([[1, 0, -ox], [0, 1, -oy]])
-        f = cv2.warpAffine(self.base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        base = self.base
+        if self.twinkle:
+            x0, y0, x1, y1 = self.tw_box
+            mod = sum(m * per(t, (7, 11, 9, 14, 10, 13)[g], 1.7 * g) for g, m in enumerate(self.tw_maps))
+            base = base.copy()
+            base[y0:y1, x0:x1] *= (1 + mod)[..., None]
+        f = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         if self.mist:
             sx = int((W * 2 / LOOP * t)) % W  # two screen-widths per loop
             m = self.mist_tex[:, sx:sx + W] * self.mist_band
@@ -159,7 +180,8 @@ class Scene:
 
 
 class Poem:
-    def __init__(self, lines, size=56, top=0.11):
+    def __init__(self, lines, size=56, top=0.11, cx=0.5, dim=0.4):  # cx = horizontal centre, to keep clear of a subject
+        self.dim = dim  # how far the painting darkens behind the text
         font = ImageFont.truetype(FONT, size)
         self.layers = []
         lh = int(size * 1.55)
@@ -167,14 +189,14 @@ class Poem:
             im = Image.new("L", (W, lh + 60), 0)
             d = ImageDraw.Draw(im)
             tw = d.textlength(ln, font=font)
-            d.text(((W - tw) / 2, 30), ln, font=font, fill=255)
+            d.text((W * cx - tw / 2, 30), ln, font=font, fill=255)
             a = np.asarray(im, np.float32) / 255
             g1 = np.asarray(im.filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
             g2 = np.asarray(im.filter(ImageFilter.GaussianBlur(22)), np.float32) / 255
             self.layers.append((int(top * H) + i * lh - 30, a, g1, g2))
         y0 = int(top * H) - 40; y1 = int(top * H) + len(lines) * lh + 40
         yy, xx = np.mgrid[0:H, 0:W]
-        self.scrim = np.exp(-(((xx - W / 2) / (W * 0.33)) ** 2 + ((yy - (y0 + y1) / 2) / ((y1 - y0) * 0.75)) ** 2)).astype(np.float32)
+        self.scrim = np.exp(-(((xx - W * cx) / (W * 0.33)) ** 2 + ((yy - (y0 + y1) / 2) / ((y1 - y0) * 0.75)) ** 2)).astype(np.float32)
 
     def apply(self, f, t):
         def ease(v):
@@ -184,7 +206,7 @@ class Poem:
         vis = max(ks) if ks else 0
         if vis <= 0:
             return f
-        f *= (1 - 0.4 * vis * self.scrim)[..., None]
+        f *= (1 - self.dim * vis * self.scrim)[..., None]
         for (y, a, g1, g2), k in zip(self.layers, ks):
             if k <= 0:
                 continue

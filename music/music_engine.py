@@ -71,6 +71,37 @@ def pitched(inst, midi, loud):
     return x
 
 
+PLUCKED_MAX = 14  # seconds kept of a struck/plucked sample
+
+
+@lru_cache(None)
+def plucked_map(inst):
+    """midi -> file for decaying instruments: 'piano' (upright, soft layer) and 'harp'."""
+    if inst == "piano":
+        out = {}
+        for f in glob.glob(os.path.join(LIB, "Keys/Upright Piano/Player_dyn2_rr1_*.wav")):
+            k = int(f[-7:-4])
+            out[108 if k == 44 else 21 + 2 * k] = f
+        return out
+    out = {}
+    for f in glob.glob(os.path.join(LIB, "Strings/Harp/KSHarp_*.wav")):
+        m = re.search(r"_([A-G]#?)(\d)_m", os.path.basename(f))
+        if m:
+            out[(int(m.group(2)) + 1) * 12 + PCS[m.group(1)]] = f  # harp files use scientific pitch
+    return out
+
+
+@lru_cache(160)
+def plucked(inst, midi):
+    smap = plucked_map(inst)
+    root = min(smap, key=lambda k: abs(k - midi))
+    x = load(smap[root])[: PLUCKED_MAX * SR]
+    x = x * (10 ** (-24 / 20) / (float(np.sqrt((x[: SR * 2] ** 2).mean())) + 1e-9))
+    if midi != root:
+        x = resample_poly(x, int(round(1000 / 2 ** ((midi - root) / 12))), 1000, axis=0)
+    return x.astype(np.float32)
+
+
 def sustain(x, n):
     """Extend a sustained sample to n frames with crossfaded loops of its body."""
     if len(x) >= n:
@@ -103,6 +134,23 @@ class Score:
         x[:, 0] *= (1 - pan) ** 0.5 * 1.0
         x[:, 1] *= (1 + pan) ** 0.5 * 1.0
         s = int(start * SR)
+        e = min(s + n, len(self.buf))
+        self.buf[s:e] += x[: e - s]
+
+    def pluck(self, inst, name_or_midi, start, gain=0.4, ring=8.0, soft=2600, pan=0.0):
+        """Piano or harp note left to ring and fade; `soft` = low-pass corner that rounds the attack."""
+        midi = name_or_midi if isinstance(name_or_midi, int) else note_to_midi(name_or_midi)
+        x = plucked(inst, midi)
+        n = min(len(x), int(ring * SR))
+        x = x[:n].copy()
+        t = np.arange(n) / SR
+        env = np.minimum(t / 0.008, 1.0) * np.clip((ring - t) / (0.5 * ring), 0, 1) ** 1.5
+        if soft:
+            x = sosfilt(butter(1, soft / (SR / 2), output="sos"), x, axis=0)
+        x = (x * (env * gain)[:, None]).astype(np.float32)
+        x[:, 0] *= (1 - pan) ** 0.5
+        x[:, 1] *= (1 + pan) ** 0.5
+        s = max(0, int(start * SR))
         e = min(s + n, len(self.buf))
         self.buf[s:e] += x[: e - s]
 

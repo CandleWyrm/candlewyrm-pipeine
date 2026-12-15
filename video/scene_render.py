@@ -106,6 +106,8 @@ class Scene:
         self.distant = distant  # (x, y, radius, times): faint lightning glow in one area
         self.shimmer = shimmer  # (x0, y0, x1, y1) frame fractions: water glitter region
         if shimmer:
+            hgt = int(shimmer[3] * H) - int(shimmer[1] * H)
+            self.sh_edge = np.clip(np.arange(hgt) / 110, 0, 1).astype(np.float32) if shimmer[1] > 0 else np.ones(hgt, np.float32)
             self.sh_tex = np.tile(tex_noise(H, W, 6, 9, 2), (1, 2))
         if distant:
             x, y, r, _ = distant
@@ -154,7 +156,7 @@ class Scene:
             n = self.sh_tex[y0:y1, sx + x0:sx + x1]
             reg = f[y0:y1, x0:x1]
             lum = reg.mean(2, keepdims=True) / 255
-            reg *= 1 + 0.35 * (n[..., None] - 0.5) * np.clip(lum * 2, 0, 1)
+            reg *= 1 + 0.35 * self.sh_edge[:, None, None] * (n[..., None] - 0.5) * np.clip(lum * 2, 0, 1)
         if self.rain:
             layers = []
             for i, (tex, k) in enumerate(zip(self.rt, (8, 5))):

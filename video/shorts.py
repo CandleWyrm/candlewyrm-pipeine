@@ -30,7 +30,8 @@ def vertical_scene(path, cx, img_aspect=16 / 9, lights=(), rain_mask=None, beam=
 
 class Text:
     """Centred lines in Cinzel with a gold glow; fades in line by line, then out."""
-    def __init__(self, lines, size, top, t_in, t_out, stagger=1.6, color=(248, 232, 196)):
+    def __init__(self, lines, size, top, t_in, t_out, stagger=1.6, color=(248, 232, 196), dim=0.45):
+        self.dim = dim  # how far the painting darkens behind the text
         font = ImageFont.truetype(sr.FONT, size)
         probe = ImageDraw.Draw(Image.new("L", (8, 8)))
         while size > 28 and max(probe.textlength(ln, font=font) for ln in lines) > SW * 0.86:
@@ -56,7 +57,7 @@ class Text:
         vis = max(ks)
         if vis <= 0:
             return f
-        f *= (1 - 0.45 * vis * self.scrim)[..., None]
+        f *= (1 - self.dim * vis * self.scrim)[..., None]
         for (y, a, g), k in zip(self.layers, ks):
             if k > 0:
                 reg = f[y:y + a.shape[0]]
@@ -66,8 +67,8 @@ class Text:
 
 
 def make_short(out, scene, lines, score_wav, score_at, t_offset=0.0, top=0.16, size=50,
-               outro=("Full chapter on Candlewyrm",)):
-    poem = Text(lines, size, top, t_in=1.5, t_out=DUR - 4.5)
+               outro=("Full chapter on Candlewyrm",), dim=0.45):
+    poem = Text(lines, size, top, t_in=1.5, t_out=DUR - 4.5, dim=dim)
     tail = Text(list(outro), 34, 0.80, t_in=DUR - 4.0, t_out=DUR + 5, stagger=0.0, color=(225, 205, 160))
     tmp = out + ".v.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SW}x{SH}",

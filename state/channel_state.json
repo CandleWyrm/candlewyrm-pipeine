@@ -9,18 +9,17 @@
   },
   "ch2": {
    "title": "The Journeyman, Chapter II: Sanctuary in the Dark",
-   "status": "painting",
+   "status": "ready to upload",
    "beats_total": 6,
    "beats_done": [
     1,
     2,
     3,
-    4
-   ],
-   "beats_todo": [
+    4,
     5,
     6
    ],
+   "beats_todo": [],
    "paintings": {
     "beat1": {
      "file": "assets/ch2/beat1.jpg",
@@ -35,14 +34,25 @@
     "beat3": {
      "file": "assets/ch2/beat3.jpg",
      "beat": "Grey fog bank at dawn, boat drifting in",
-     "imagine_id": "0fe6c4e4-c26f-4b05-b157-61eccd094008"
+     "imagine_id": "9949651e-1ca6-4d4f-aaf1-fa9a6b09b205"
     },
     "beat4": {
      "file": "assets/ch2/beat4.jpg",
      "beat": "Moonlit night, whale passing beneath the boat",
-     "imagine_id": "1e9d1500-dcc0-4899-ace6-0f80d54a1fcc"
+     "imagine_id": "dbd1fa41-1ee7-462a-bf22-4357565bf93b"
+    },
+    "beat5": {
+     "file": "assets/ch2/beat5.jpg",
+     "beat": "Glowing green-and-gold wake trailing behind the boat",
+     "imagine_id": "f40653ca-2574-482b-9e39-e2ddbdbb45e5"
+    },
+    "beat6": {
+     "file": "assets/ch2/beat6.jpg",
+     "beat": "Stars over a glass-calm sea, lantern burning steadily",
+     "imagine_id": "cb6d9700-4ff6-4c0e-85c3-30f54e2196e3"
     }
-   }
+   },
+   "built": "2026-12-15"
   },
   "ch3": {
    "title": "The Journeyman, Chapter III: The Harbor of Strangers",
@@ -62,6 +72,10 @@
   {
    "date": "2026-12-14",
    "note": "Ch2 paintings part 1: beats 1-4 painted (100/100 credits used). Beat 1 had a fake painter's signature bottom-right; removed locally by inpainting. Beat 4 shows the whale surfacing in full (eye visible) rather than a shadow beneath; usable, but redo it tomorrow if credits remain after beats 5-6 (50 spare). Beat 2: ring lies on the table beside leather cords rather than threaded on one; journal has illegible scribble only."
+  },
+  {
+   "date": "2026-12-15",
+   "note": "Ch2 built and delivered: 60:00, 86400 frames, 361 MB, score -20 LUFS, whale swell at 30:49 about 6 dB over calm. Credits 100/100: beats 5 and 6, plus repaints of beat 3 (old one was daylight with trees) and beat 4 (whale now mostly submerged, though its head and eye still show). Beat 5 had a fake signature, inpainted out; its boat has more sails than the other beats. Six scenes instead of five (cabin 12-18, fog 18-24). 8 Shorts queued; their YouTube descriptions say 'Full chapter on Candlewyrm': add the Chapter II link once Evan uploads (ch2-01 comes up after ch1-08). Build tips: Score.pluck adds piano and harp; don't render the score alongside two video workers (memory)."
   }
  ]
 }

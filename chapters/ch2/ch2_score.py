@@ -10,6 +10,7 @@ import numpy as np
 import soundfile as sf
 sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", d) for d in ("music", "video")]
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ch1"))
+import music_engine as engine
 from music_engine import Score, SR, note_to_midi, pitched
 from ch1_score import sea
 
@@ -160,7 +161,7 @@ def section_C(rng):
     crest = blocks(TH1, TH2)                                                                           # 30-32
     after = blocks(FOG, TH1, R2, TH2)                                                                 # 32-36
     bars = rise + crest + after
-    swell = lambda b: float(np.exp(-((b + 0.5 - PEAK) / (9.0 if b < PEAK else 4.0)) ** 2))
+    swell = lambda b: float(np.exp(-((b + 0.5 - PEAK) / (11.0 if b < PEAK else 4.0)) ** 2))
     drones(s, bars, cel=0.1, bass=0.2, env=lambda b: (1 + 0.5 * swell(b)) if b < 60 or b > 66 else 0.75, loud=lambda b: swell(b) > 0.5)
     drones(s, bars, vla=0.1, vln=0.085, env=swell)
     for b, (ch, _) in enumerate(bars):
@@ -172,7 +173,7 @@ def section_C(rng):
             s.chord("horn", CH[ch][1][:2], t, BAR, gain=0.11 * k, attack=2.4, release=3.5)
     off = 48 * BAR
     for t, m, d in held(crest):  # theme in horns and violins at the crest
-        k = swell((off + t) / BAR)
+        k = swell((off + t) / BAR) * min(1.0, 0.35 + t / (5 * BAR))  # the melody opens gradually
         if k > 0.05:
             s.note("horn", m - 12, off + t, d + 0.3, gain=0.26 * k, attack=0.9, release=2.6, loud=k > 0.6, pan=0.1)
             s.note("violins", m, off + t, d + 0.3, gain=0.17 * k, attack=1.0, release=2.6, pan=-0.2)
@@ -257,9 +258,15 @@ if __name__ == "__main__":
                                               ("D", section_D, 0.28), ("E", section_E, 0.32)]):
         if name not in only:
             continue
-        m = fn(rng).mix(SEC + 10, reverb=5.0, wet=0.5)
+        s = fn(rng)
+        for cached in (engine.load, engine.pitched, engine.plucked):
+            cached.cache_clear()  # samples are reloaded per section; keeps memory near 3 GB
+        m = s.mix(SEC + 10, reverb=5.0, wet=0.5)
+        del s
         rms = float(np.sqrt((m[: SEC * SR] ** 2).mean()))
         ref = ref or rms
+        if name == "E":
+            m *= 0.82  # the close settles a little under the rest
         m += sea(len(m), ref * sea_lvl, rng)
         # fade the sea tail so sections overlap without a step
         x = 10 * SR; r = np.linspace(0, 1, x, dtype=np.float32)[:, None]

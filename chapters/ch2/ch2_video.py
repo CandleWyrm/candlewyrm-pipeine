@@ -20,7 +20,7 @@ SCENES = {
                          lights=[(0.599, 0.695, 9, WARM, 0.35, 1), (0.599, 0.695, 34, HALO, 0.3, 1)]),
     "cabin": lambda: Scene(f"{A}/beat2.jpg", drift=(12, 7),
                            lights=[(0.3135, 0.475, 20, (60, 36, 12), 0.35, 2), (0.3135, 0.48, 150, (34, 20, 7), 0.35, 2)]),
-    "fog": lambda: Scene(f"{A}/beat3.jpg", drift=(26, 10), mist=0.22, shimmer=(0, 0.8, 1, 1),
+    "fog": lambda: Scene(f"{A}/beat3.jpg", drift=(26, 10), mist=0.22, shimmer=(0, 0.82, 1, 1),
                          lights=[(0.788, 0.672, 9, WARM, 0.3, 3), (0.788, 0.668, 70, (38, 24, 8), 0.3, 3)]),
     "whale": lambda: Scene(f"{A}/beat4.jpg", drift=(30, 16), shimmer=(0, 0, 1, 1), twinkle=(0.45, 0, 0.85, 0.65, 0.3, 14),
                            lights=[(0.7085, 0.305, 8, WARM, 0.3, 4), (0.7085, 0.3, 44, HALO, 0.3, 4)]),

@@ -56,7 +56,40 @@
   },
   "ch3": {
    "title": "The Journeyman, Chapter III: The Harbor of Strangers",
-   "status": "not started"
+   "status": "painting",
+   "beats_total": 6,
+   "beats_done": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "beats_todo": [
+    5,
+    6
+   ],
+   "paintings": {
+    "beat1": {
+     "file": "assets/ch3/beat1.jpg",
+     "beat": "Distant cluster of lights on an unknown island at night",
+     "imagine_id": "d147f6ca-b1a1-4d39-830f-09c535b192d1"
+    },
+    "beat2": {
+     "file": "assets/ch3/beat2.jpg",
+     "beat": "Small harbor of mismatched boats, lanterns strung between the masts",
+     "imagine_id": "c522ad61-539e-4bdf-8c60-7f427c701764"
+    },
+    "beat3": {
+     "file": "assets/ch3/beat3.jpg",
+     "beat": "Lamplit hall, long table of strangers in silhouette",
+     "imagine_id": "bbb221a0-5fff-4ed9-8057-8942f147994d"
+    },
+    "beat4": {
+     "file": "assets/ch3/beat4.jpg",
+     "beat": "Storm hits the harbor: figures hauling ropes, lighthouse blazing",
+     "imagine_id": "23f963fa-6e4d-4e94-819b-e1bed8c9a5cb"
+    }
+   }
   },
   "nocturne": {
    "title": "The Journeyman: The Complete Chronicle (Nocturne)",
@@ -76,6 +109,10 @@
   {
    "date": "2026-12-15",
    "note": "Ch2 built and delivered: 60:00, 86400 frames, 361 MB, score -20 LUFS, whale swell at 30:49 about 6 dB over calm. Credits 100/100: beats 5 and 6, plus repaints of beat 3 (old one was daylight with trees) and beat 4 (whale now mostly submerged, though its head and eye still show). Beat 5 had a fake signature, inpainted out; its boat has more sails than the other beats. Six scenes instead of five (cabin 12-18, fog 18-24). 8 Shorts queued; their YouTube descriptions say 'Full chapter on Candlewyrm': add the Chapter II link once Evan uploads (ch2-01 comes up after ch1-08). Build tips: Score.pluck adds piano and harp; don't render the score alongside two video workers (memory)."
+  },
+  {
+   "date": "2026-12-18",
+   "note": "Ch3 paintings part 1: beats 1-4 painted (100/100 credits used). Still to paint: beat 5 (bright silver dawn) and beat 6 (his boat leaving with two others, lighthouse behind). Beat 4: one bystander's face darkened and a faint fake signature removed locally, so use the repo file, not the ImagineArt original; a few small side profiles remain. Beat 2: his boat has one mast (two in beat 1) and the big lighthouse is unlit, with a small white light beside it. Optional repaint of beat 2 if credits are spare after beats 5-6."
   }
  ]
 }

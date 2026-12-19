@@ -24,7 +24,7 @@ def vertical_scene(path, cx, img_aspect=16 / 9, lights=(), rain_mask=None, beam=
                     lights=[(rx(fx), fy, r * k, col, a, s) for (fx, fy, r, col, a, s) in lights],
                     rain_mask=(rx(rain_mask[0]), rain_mask[1], rain_mask[2]) if rain_mask else None,
                     beam=(rx(beam[0]), beam[1], beam[2] * k * 0.6, beam[3]) if beam else None,
-                    shimmer=(max(0, rx(shimmer[0])), shimmer[1], min(1, rx(shimmer[2])), shimmer[3]) if shimmer else None,
+                    shimmer=(max(0, rx(shimmer[0])), shimmer[1], min(1, rx(shimmer[2])), *shimmer[3:]) if shimmer else None,
                     **kw)
 
 

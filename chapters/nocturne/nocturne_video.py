@@ -1,6 +1,6 @@
 """The Nocturne: 150-minute video. Calm paintings only, graded darker, drift at half speed (120 s loops), one poem per painting,
 and the last 30 minutes fade slowly to near-black.
-Usage: python3 nocturne_video.py test | render [k of n] | assemble"""
+Usage: python3 nocturne_video.py test | render [k of n] | heads [k of n] | assemble"""
 import os, sys, subprocess
 import numpy as np
 from PIL import Image
@@ -11,7 +11,7 @@ sr.LOOP = 120; sr.N = sr.FPS * sr.LOOP  # every effect is periodic in LOOP, so d
 sr.ENC = ["-c:v", "libx264", "-preset", "slow", "-b:v", "265k", "-maxrate", "420k", "-bufsize", "2400k", "-pix_fmt", "yuv420p",
           "-g", "480", "-bf", "5", "-r", str(sr.FPS), "-an"]
 ENC_MAIN = sr.ENC
-ENC_DIM = ["-crf" if a == "-b:v" else "25" if a == "265k" else a for a in sr.ENC]  # the fading half hour needs far fewer bits
+ENC_DIM = ["-crf" if a == "-b:v" else "28" if a == "265k" else a for a in sr.ENC]  # the fading half hour needs far fewer bits
 from scene_render import Scene, Poem, render_segment
 
 D = "/home/claude/noc"
@@ -132,10 +132,28 @@ if __name__ == "__main__":
             render_segment(out, Dimming(sc, spec["dim"]) if "dim" in spec else sc, poem=SlowPoem(spec["poem"]) if "poem" in spec else None,
                            prev=S(spec["prev"]) if "prev" in spec else None, fade_in=spec.get("fade_in", 0), fade_out=spec.get("fade_out", 0), xfade=12.0)
             print("rendered", name, flush=True)
+    elif mode == "heads":
+        k, n = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, 1)
+        sr.N = 480; sr.ENC = ["-crf" if a == "-b:v" else "29" if a == "265k" else a for a in ENC_MAIN]
+        os.makedirs(f"{D}/fixed", exist_ok=True)
+        for name, spec in [x for x in dict(plan()).items() if "dim" not in x[1]][k::n]:
+            src, head, out = f"{SEG}/{name}.mp4", f"{D}/fixed/{name}_head.mp4", f"{D}/fixed/{name}.mp4"
+            if os.path.exists(out):
+                continue
+            for c in [c for c in cache if c not in (spec["scene"], spec.get("prev"))]:
+                del cache[c]
+            render_segment(head, S(spec["scene"]), poem=SlowPoem(spec["poem"]) if "poem" in spec else None,
+                           prev=S(spec["prev"]) if "prev" in spec else None, fade_in=spec.get("fade_in", 0), xfade=12.0)
+            rest = head.replace("_head", "_rest")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "20", "-i", src, "-c", "copy", rest], check=True)
+            lst = head.replace("_head.mp4", ".txt")
+            open(lst, "w").write(f"file '{head}'\nfile '{rest}'\n")
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
+            print("head", name, os.path.getsize(src), "->", os.path.getsize(out), flush=True)
     elif mode == "assemble":
         with open(f"{SEG}/list.txt", "w") as fh:
             fh.writelines(f"file '{SEG}/{name}.mp4'\n" for name, _ in plan())
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{SEG}/list.txt", "-i", f"{D}/nocturne_score.wav",
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart",
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "80k", "-shortest", "-movflags", "+faststart",
                         f"{D}/Candlewyrm_The_Journeyman_Nocturne.mp4"], check=True)
         print("assembled")

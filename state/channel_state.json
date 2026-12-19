@@ -103,7 +103,8 @@
   },
   "nocturne": {
    "title": "The Journeyman: The Complete Chronicle (Nocturne)",
-   "status": "rendering"
+   "status": "ready to upload",
+   "built": "2026-12-19"
   }
  },
  "poetry_voice_test": {
@@ -127,6 +128,10 @@
   {
    "date": "2026-12-19",
    "note": "Ch3 built and delivered: 60:00, 86400 frames, 372 MB, -19.6 LUFS, storm 35-42 min about 6.6 dB over calm, first major key at 43:30. Credits 75/100 (25 spare): beats 5 and 6, plus an image-to-image edit of beat 6 (the first version had four boats; the edit has three, at 2048x1152). Beat 2's dark lighthouse is lit in the animation, not repainted. No choir samples exist in the library: the 'hum' is our own low strings, filtered. 8 Shorts queued; descriptions say 'Full chapter on Candlewyrm' until Evan uploads. New renderer options: shimmer strength (5th value) and flash strength, both for bright paintings."
+  },
+  {
+   "date": "2026-12-19",
+   "note": "Nocturne built and delivered: 150:00, 216000 frames, 396 MB, music held within about 1.5 dB until the closing fade. Eight paintings (the bible's seven calm beats plus Chapter III beat 1), one poem each; last 30 minutes fade to near-black over sea and a low drone. Titled '2.5 Hours', not the bible's '3 Hours', to match its length. Build tip: at its low bitrate each segment starts soft, so run nocturne_video.py `heads` after `render` and copy the spliced files from fixed/ over seg/ before `assemble`. Chronicle I is complete; Chronicle II has no story bible yet."
   }
  ]
 }

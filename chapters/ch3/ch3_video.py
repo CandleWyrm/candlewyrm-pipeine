@@ -30,7 +30,7 @@ SCENES = {
     "hall": lambda: Scene(f"{A}/beat3.jpg", drift=(12, 7),
                           lights=[(0.499, 0.305, 20, (60, 38, 14), 0.3, 2), (0.499, 0.33, 210, (30, 18, 6), 0.3, 2),
                                   (0.062, 0.575, 70, (40, 14, 4), 0.5, 3)]),
-    "storm": lambda: Scene(f"{A}/beat4.jpg", drift=(32, 15), rain=0.8, mist=0.2, beam=(0.7125, 0.331, 640, 0.42), flashes=[0.0, 30.0],
+    "storm": lambda: Scene(f"{A}/beat4.jpg", drift=(32, 15), rain=0.8, mist=0.2, beam=(0.7125, 0.331, 640, 0.42), flashes=[0.0, 30.0], flash=0.35,
                            distant=(0.18, 0.5, 0.1, [11, 19, 48]), lights=[(0.7125, 0.331, 22, (70, 50, 20), 0.15, 9), (0.7535, 0.531, 7, WARM, 0.3, 10)]),
     "dawn": lambda: Scene(f"{A}/beat5.jpg", bright=0.9, drift=(26, 11), shimmer=(0, 0.745, 1, 1, 0.4),
                           lights=[(0.698, 0.569, 70, (30, 22, 8), 0.06, 7), (0.7925, 0.738, 8, WARM, 0.35, 8)]),

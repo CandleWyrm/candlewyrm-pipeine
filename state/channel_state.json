@@ -56,18 +56,17 @@
   },
   "ch3": {
    "title": "The Journeyman, Chapter III: The Harbor of Strangers",
-   "status": "painting",
+   "status": "ready to upload",
    "beats_total": 6,
    "beats_done": [
     1,
     2,
     3,
-    4
-   ],
-   "beats_todo": [
+    4,
     5,
     6
    ],
+   "beats_todo": [],
    "paintings": {
     "beat1": {
      "file": "assets/ch3/beat1.jpg",
@@ -88,12 +87,23 @@
      "file": "assets/ch3/beat4.jpg",
      "beat": "Storm hits the harbor: figures hauling ropes, lighthouse blazing",
      "imagine_id": "23f963fa-6e4d-4e94-819b-e1bed8c9a5cb"
+    },
+    "beat5": {
+     "file": "assets/ch3/beat5.jpg",
+     "beat": "Dawn: calm silver sea, sun breaking through",
+     "imagine_id": "ec6e1bc8-aa8a-4289-87aa-2d8824b5d48a"
+    },
+    "beat6": {
+     "file": "assets/ch3/beat6.jpg",
+     "beat": "His boat heading out with two others, lighthouse behind",
+     "imagine_id": "441abd2d-1e2f-4b73-ac4f-1690176dfe1f"
     }
-   }
+   },
+   "built": "2026-12-19"
   },
   "nocturne": {
    "title": "The Journeyman: The Complete Chronicle (Nocturne)",
-   "status": "not started"
+   "status": "rendering"
   }
  },
  "poetry_voice_test": {
@@ -113,6 +123,10 @@
   {
    "date": "2026-12-18",
    "note": "Ch3 paintings part 1: beats 1-4 painted (100/100 credits used). Still to paint: beat 5 (bright silver dawn) and beat 6 (his boat leaving with two others, lighthouse behind). Beat 4: one bystander's face darkened and a faint fake signature removed locally, so use the repo file, not the ImagineArt original; a few small side profiles remain. Beat 2: his boat has one mast (two in beat 1) and the big lighthouse is unlit, with a small white light beside it. Optional repaint of beat 2 if credits are spare after beats 5-6."
+  },
+  {
+   "date": "2026-12-19",
+   "note": "Ch3 built and delivered: 60:00, 86400 frames, 372 MB, -19.6 LUFS, storm 35-42 min about 6.6 dB over calm, first major key at 43:30. Credits 75/100 (25 spare): beats 5 and 6, plus an image-to-image edit of beat 6 (the first version had four boats; the edit has three, at 2048x1152). Beat 2's dark lighthouse is lit in the animation, not repainted. No choir samples exist in the library: the 'hum' is our own low strings, filtered. 8 Shorts queued; descriptions say 'Full chapter on Candlewyrm' until Evan uploads. New renderer options: shimmer strength (5th value) and flash strength, both for bright paintings."
   }
  ]
 }

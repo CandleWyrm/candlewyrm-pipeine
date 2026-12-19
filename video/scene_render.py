@@ -56,7 +56,7 @@ def rain_texture(seed, count, length, bright, width, blur, slant=0.18):
 
 class Scene:
     def __init__(self, path, crop=None, grade=(1, 1, 1), bright=1.0, drift=(28, 14), rain=0, mist=0.0,
-                 lights=(), beam=None, flashes=(), distant=None, shimmer=None, rain_mask=None, twinkle=None):
+                 lights=(), beam=None, flashes=(), distant=None, shimmer=None, rain_mask=None, twinkle=None, flash=1.0):
         img = Image.open(path).convert("RGB")
         if crop:
             w0, h0 = img.size
@@ -102,6 +102,7 @@ class Scene:
             g = np.exp(-(xx ** 2 + yy ** 2) / (2 * r * r)).astype(np.float32)[..., None] * np.array(col, np.float32)
             self.lights.append((fx, fy, k, g, amp, fseed))
         self.beam = beam  # (x, y, length px, strength)
+        self.flash = flash  # lightning strength; lower it on bright paintings so they don't wash out
         self.flashes = flashes  # loop times of full-frame lightning
         self.distant = distant  # (x, y, radius, times): faint lightning glow in one area
         self.shimmer = shimmer  # (x0, y0, x1, y1[, strength=1]) frame fractions: water glitter region
@@ -177,6 +178,7 @@ class Scene:
             dl = sum(math.exp(-((t - t0) % LOOP) / 0.15) if (t - t0) % LOOP < 1 else 0 for t0 in times)
             if dl > 0.01:
                 f += (self.dist_map * dl * 110)[..., None] * np.array([0.8, 0.85, 1.0], np.float32)
+        fl *= self.flash
         if fl > 0.01:
             f = f * (1 + 0.9 * fl) + 30 * fl * np.array([0.8, 0.88, 1.0], np.float32)
         return f

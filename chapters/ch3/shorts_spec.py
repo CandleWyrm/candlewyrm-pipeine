@@ -13,7 +13,7 @@ SCENES = {
                                        lights=[(0.2905, 0.719, 11, WARM, 0.35, 2), (0.3685, 0.721, 10, WARM, 0.35, 3), (0.33, 0.72, 60, HALO, 0.25, 4)]),
     "harbor": lambda A: vertical_scene(f"{A}/beat2.jpg", 0.745, shimmer=(0, 0.7, 1, 1),
                                        lights=[(x, y, r, WARM, 0.35, 10 + i) for i, (x, y, r) in enumerate(LANTERNS)] + [(0.75, 0.46, 190, (16, 10, 3), 0.25, 5)]),
-    "storm": lambda A: vertical_scene(f"{A}/beat4.jpg", 0.755, rain=0.8, beam=(0.7125, 0.331, 640, 0.4), flashes=[0.5, 30.5],
+    "storm": lambda A: vertical_scene(f"{A}/beat4.jpg", 0.755, rain=0.8, beam=(0.7125, 0.331, 640, 0.4), flashes=[0.5, 30.5], flash=0.4,
                                       lights=[(0.7125, 0.331, 22, (70, 50, 20), 0.15, 9), (0.7535, 0.531, 7, WARM, 0.3, 10)]),
     "morning": lambda A: vertical_scene(f"{A}/beat6.jpg", 0.735, bright=0.94, shimmer=(0, 0.72, 1, 1, 0.5),
                                         lights=[(0.7736, 0.759, 10, WARM, 0.35, 8), (0.7736, 0.759, 44, HALO, 0.3, 8)]),

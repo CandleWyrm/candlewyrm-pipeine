@@ -132,6 +132,10 @@
   {
    "date": "2026-12-19",
    "note": "Nocturne built and delivered: 150:00, 216000 frames, 396 MB, music held within about 1.5 dB until the closing fade. Eight paintings (the bible's seven calm beats plus Chapter III beat 1), one poem each; last 30 minutes fade to near-black over sea and a low drone. Titled '2.5 Hours', not the bible's '3 Hours', to match its length. Build tip: at its low bitrate each segment starts soft, so run nocturne_video.py `heads` after `render` and copy the spliced files from fixed/ over seg/ before `assemble`. Chronicle I is complete; Chronicle II has no story bible yet."
+  },
+  {
+   "date": "2026-12-20",
+   "note": "Weekly review, Dec 14-20 (data pulled Dec 20 evening; YouTube daily analytics only run to Dec 18). YouTube: 7 Shorts posted, 545 lifetime views between them (the previous week's one Short has 26); Chapter I got 1 view Dec 14-18 (88 lifetime). About 33 min watched Dec 14-18, against 2 the week before. Subscribers 1, none gained. Instagram: 7 reels, 16 views, 0 likes, 0 followers; average watch 1-2.5 s. YouTube views per Short: 01 A 26, 02 B 11, 03 A 35, 04 B 14, 05 A 313 (7 likes), 06 B 105, 07 A 46, 08 B 21 (hours old). Voice test so far: A 420 views over 4 Shorts (median 40.5), B 151 over 4 (median 17.5); A ahead in all 4 pairs. Not conclusive: 05 and 06 (her laughter) supply most of the views in both voices, and A always posts the day before its B twin, so order and age favour A. Best Short: ch1-05. No changes made. Ch2 ready to upload since Dec 15 (over 3 days, Evan reminded); Ch3 and Nocturne since Dec 19. Ch2 Shorts start posting Dec 21, before the chapter is live. 16 Shorts queued, enough through Jan 5 at one a day. No chapter is 'not started' and Chronicle II has no story bible, so the Dec 25-26 build has nothing to make."
   }
  ]
 }

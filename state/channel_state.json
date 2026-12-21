@@ -9,7 +9,7 @@
   },
   "ch2": {
    "title": "The Journeyman, Chapter II: Sanctuary in the Dark",
-   "status": "ready to upload",
+   "status": "live",
    "beats_total": 6,
    "beats_done": [
     1,
@@ -53,11 +53,13 @@
     }
    },
    "built": "2026-12-15",
-   "run_url": "https://claude.ai/code/session_016wiCNZMu6HTvJcPAtenHsL"
+   "run_url": "https://claude.ai/code/session_016wiCNZMu6HTvJcPAtenHsL",
+   "youtube_id": "u-zRmCN_R2w",
+   "published": "2026-12-21"
   },
   "ch3": {
    "title": "The Journeyman, Chapter III: The Harbor of Strangers",
-   "status": "ready to upload",
+   "status": "live",
    "beats_total": 6,
    "beats_done": [
     1,
@@ -101,7 +103,9 @@
     }
    },
    "built": "2026-12-19",
-   "run_url": "https://claude.ai/code/session_016wiCNVu9S3msfNv3ZEoDjZ"
+   "run_url": "https://claude.ai/code/session_016wiCNVu9S3msfNv3ZEoDjZ",
+   "youtube_id": "KwAtOkzaCy8",
+   "published": "2026-12-21"
   },
   "nocturne": {
    "title": "The Journeyman: The Complete Chronicle (Nocturne)",

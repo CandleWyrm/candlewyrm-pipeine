@@ -52,7 +52,8 @@
      "imagine_id": "cb6d9700-4ff6-4c0e-85c3-30f54e2196e3"
     }
    },
-   "built": "2026-12-15"
+   "built": "2026-12-15",
+   "run_url": "https://claude.ai/code/session_016wiCNZMu6HTvJcPAtenHsL"
   },
   "ch3": {
    "title": "The Journeyman, Chapter III: The Harbor of Strangers",
@@ -99,12 +100,14 @@
      "imagine_id": "441abd2d-1e2f-4b73-ac4f-1690176dfe1f"
     }
    },
-   "built": "2026-12-19"
+   "built": "2026-12-19",
+   "run_url": "https://claude.ai/code/session_016wiCNVu9S3msfNv3ZEoDjZ"
   },
   "nocturne": {
    "title": "The Journeyman: The Complete Chronicle (Nocturne)",
    "status": "ready to upload",
-   "built": "2026-12-19"
+   "built": "2026-12-19",
+   "run_url": "https://claude.ai/code/session_016wiCNVu9S3msfNv3ZEoDjZ"
   }
  },
  "poetry_voice_test": {
@@ -137,5 +140,9 @@
    "date": "2026-12-20",
    "note": "Weekly review, Dec 14-20 (data pulled Dec 20 evening; YouTube daily analytics only run to Dec 18). YouTube: 7 Shorts posted, 545 lifetime views between them (the previous week's one Short has 26); Chapter I got 1 view Dec 14-18 (88 lifetime). About 33 min watched Dec 14-18, against 2 the week before. Subscribers 1, none gained. Instagram: 7 reels, 16 views, 0 likes, 0 followers; average watch 1-2.5 s. YouTube views per Short: 01 A 26, 02 B 11, 03 A 35, 04 B 14, 05 A 313 (7 likes), 06 B 105, 07 A 46, 08 B 21 (hours old). Voice test so far: A 420 views over 4 Shorts (median 40.5), B 151 over 4 (median 17.5); A ahead in all 4 pairs. Not conclusive: 05 and 06 (her laughter) supply most of the views in both voices, and A always posts the day before its B twin, so order and age favour A. Best Short: ch1-05. No changes made. Ch2 ready to upload since Dec 15 (over 3 days, Evan reminded); Ch3 and Nocturne since Dec 19. Ch2 Shorts start posting Dec 21, before the chapter is live. 16 Shorts queued, enough through Jan 5 at one a day. No chapter is 'not started' and Chronicle II has no story bible, so the Dec 25-26 build has nothing to make."
   }
- ]
+ ],
+ "upload_desk": {
+  "slug": "ed4348a7-a3a7-40b6-972f-052c7ce936be",
+  "url": "https://claude.ai/artifact/WJJEMtMjsfiaDqa9qqhdTB"
+ }
 }

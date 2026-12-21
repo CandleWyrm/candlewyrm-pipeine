@@ -44,7 +44,8 @@ https://claude.ai/artifact/VbLFMnGuAYpXWaTQfAMQrk. State lives in `state/channel
 3. Windsor `instagram` `create_video_post` (account 17841470869250029): video_url=file,
    caption=instagram_caption, share_to_feed=true, is_ai_generated=true.
 4. Write the returned ids + ISO time into the item, commit "Queue: posted <id>", push.
-5. Push-notify a one-line summary with both links. If a post fails, keep the other, record the
+5. If any chapter is "ready to upload", do "Job: upload desk" steps 1-3.
+6. Push-notify a one-line summary with both links. If a post fails, keep the other, record the
    error in `state/channel_state.json` notes, and say so in the notification.
 
 ## Job: weekly chapter build (heavy)
@@ -63,12 +64,26 @@ Goal: the next chapter (per the story bible) ready for Evan to upload, plus its 
 5. Shorts: `shorts_spec.py` for the chapter (8 items, A/B alternating), render, push to `media`,
    append to `queue/shorts.json` (YouTube link filled in after Evan uploads; until then
    "Full chapter on Candlewyrm").
-6. Deliver with SendUserFile: video, thumbnail, details file. Push-notify Evan: "Chapter N ready to
-   upload — open this run". Final chapter of a chronicle: also build the Nocturne (2.5–3 h, calm
+6. Deliver with SendUserFile: video, thumbnail, details file. Record this run's link
+   (https://claude.ai/code/session_..., the Claude-Session line in your commits) as the chapter's
+   `run_url` in the state file. Push-notify Evan: "Chapter N ready to upload", with the upload desk
+   link and the run link. Final chapter of a chronicle: also build the Nocturne (2.5–3 h, calm
    passages only, see bible) and deliver it the same week.
-7. Update `state/channel_state.json`, commit, push.
+7. Update `state/channel_state.json`, refresh the upload desk (below), commit, push.
+
+## Job: upload desk (part of the jobs above and below)
+Evan's one page for finding finished videos: https://claude.ai/artifact/WJJEMtMjsfiaDqa9qqhdTB
+(slug in state `upload_desk`). Keep it true; he bookmarks it.
+1. Read the channel's videos with Windsor. If a public one matches a "ready to upload" chapter's title
+   in `youtube_details.txt`, set that chapter to "live" with its `youtube_id` and `published` date, and
+   put the link in its unposted Shorts' descriptions in `queue/shorts.json`.
+2. If the state changed, run `python3 scripts/build_upload_desk.py` (needs Pillow). It stops if a ready
+   chapter has no `run_url`. Commit and push the state.
+3. Republish `desk/index.html` to that same slug (get_artifact for the base version, then
+   publish_files). Never make a second page. If it fails, say so in the notification.
 
 ## Job: weekly review (Sunday)
+First do "Job: upload desk". Any reminder to upload includes the upload desk link.
 Windsor read tools: YouTube + Instagram views, watch time, retention, subscribers, per Short with
 its voice (A/B). Append a dated summary to `state/channel_state.json` notes; after Jan 10 decide the
 poetry voice. Notify Evan with 3 lines: growth, best Short, any change made.

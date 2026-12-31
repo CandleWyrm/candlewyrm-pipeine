@@ -69,6 +69,8 @@ Goal: the next chapter (per the story bible) ready for Evan to upload, plus its 
    `run_url` in the state file. Push-notify Evan: "Chapter N ready to upload", with the upload desk
    link and the run link. Final chapter of a chronicle: also build the Nocturne (2.5–3 h, calm
    passages only, see bible) and deliver it the same week.
+   Evan can't open .txt file cards: also paste each video's full `youtube_details.txt` into the run's
+   message to him (SendUserMessage), in copy-ready blocks: title, description, tags, then settings.
 7. Update `state/channel_state.json`, refresh the upload desk (below), commit, push.
 
 ## Job: upload desk (part of the jobs above and below)

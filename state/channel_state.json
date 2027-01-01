@@ -147,6 +147,10 @@
   {
    "date": "2026-12-27",
    "note": "Weekly review, Dec 21-27 (data pulled Dec 27 evening). YouTube: Windsor's daily YouTube API quota was used up, so per-video and daily analytics could not be read; only channel totals: 733 lifetime views (about 633 a week ago, so roughly +100 this week across Shorts and Chapters II-III), 18 videos, 1 subscriber (none gained). Instagram: 6 reels this week, 38 views between them (the previous week's 8 reels now total 32), 0 likes, 0 followers; average watch 1.9-3.6 s. IG views per reel this week: ch2-01 A 6, ch2-03 A 5, ch2-04 B 0, ch2-05 A 8, ch2-06 B 0, ch2-07 A 19, ch2-08 B 0 (hours old). Every Voice B reel since Dec 16 shows 0 views on Instagram (A reels 3-19), worth watching: it may be distribution rather than the poem. Best Short this week: ch2-07 A 'The sea burned green' (19 IG views; YouTube unknown). Fix made: ch2-02 (Voice B, 'Full forty nights alone') was never posted. On Dec 21 the queue recorded it with ch2-01's ids (YouTube channel has 15 Shorts, IG 15 reels, neither has it). Reset it to unposted with the Chapter II link, so the next daily run posts it; this also restores the ch2-01/02 A/B pair. Nocturne 'ready to upload' since Dec 19 (8 days): Evan reminded. Queue: 9 Shorts left (ch2-02, ch3-01..08), enough through Jan 5. Chronicle II still has no story bible. Next review: retry YouTube per-Short views (quota resets midnight Pacific)."
+  },
+  {
+   "date": "2027-01-01",
+   "note": "Daily Short ch3-04 (Voice B): Instagram posted (media 17934386229184456). YouTube upload failed: Windsor now caps YouTube uploads at 1 per week on the free plan (0 left this week; resets Monday midnight Pacific; paid Basic plan allows 100/day). ch3-04 marked posted with youtube_video_id null and youtube_error, so it is not re-posted to Instagram; it still needs a YouTube upload. Until the plan changes, daily Shorts can only reach YouTube once a week. Upload desk check skipped: Windsor has paused all reads because 2 accounts (YouTube + Instagram) exceed the Free plan's 1 account, so the Nocturne's live status could not be checked; desk left unchanged."
   }
  ],
  "upload_desk": {
